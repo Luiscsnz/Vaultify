@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+
+# Entorno virtual
+venvaultify/
+venv/
+.env
+
+# IDEs / editores
+.vscode/
+.idea/
+*.swp
+
+# Docker
+docker-compose.override.yml
+*.env
+
+# Bytecode / cachés
+*.egg-info/
+dist/
+build/
+
+# Otros
+*.bak
+*.tmp
