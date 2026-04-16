@@ -5,13 +5,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.exc import OperationalError
 
-DATABASE_URL = "postgresql://lsanchez:L1005872266@db:5432/vaultify_db"
+# DATABASE_URL = "postgresql://lsanchez:L1005872266@db:5432/vaultify_db"
 
-# DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine = create_engine(
-    DATABASE_URL
-)
+engine = create_engine(DATABASE_URL)
 
 # esperar a que postgres esté listo
 for i in range(10):
@@ -30,6 +28,7 @@ SessionLocal = sessionmaker(
 )
 
 Base = declarative_base()
+
 
 def get_db():
     db = SessionLocal()
