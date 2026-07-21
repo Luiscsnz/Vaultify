@@ -20,6 +20,9 @@ venv/
 docker-compose.override.yml
 *.env
 
+# Actualizaciones
+*.alembic/
+
 # Bytecode / cachés
 *.egg-info/
 dist/
