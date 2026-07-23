@@ -1,54 +1,50 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.db.database import get_db
-from app.models.users import User
-from app.schemas.user import UserCreate
+from app.models.accounts import Account
+from app.schemas.accounts import AccountCreate, AccountDelete, AccountUpdate
 
 router = APIRouter()
 
-@router.post("/users")
-def create_user(user: UserCreate, db: Session = Depends(get_db)):
-    db_user = User(email=user.email, password=user.password)
+@router.post("/create_account")
+def create_account(account: AccountCreate, db: Session = Depends(get_db)):
+    db_account = Account(user_id=account.user_id, name=account.name, type=account.type, 
+                         initial_balance=account.initial_balance, currency=account.currency)
     
-    existing_user = db.query(User).filter(User.email == user.email).first()
-
-    if existing_user:
-        return {"error": "email already exists"}
-
-    db.add(db_user)
+    db.add(db_account)
     db.commit()
-    db.refresh(db_user)
+    db.refresh(db_account)
+    
+@router.get("/get_accounts")
+def get_accounts(db: Session=Depends(get_db)):
+    return db.query(Account).all()
 
-    return db_user
-
-
-@router.get("/users")
-def list_users(db: Session = Depends(get_db)):
-    return db.query(User).all()
-
-@router.delete("/users/{user_id}")
-def delete_user(user_id: int, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.id == user_id).first()
-
-    if not user:
-        return {"error": "User not found"}
-
-    db.delete(user)
+@router.delete("/delete_account")
+def delete_account(account_delete: AccountDelete, db: Session = Depends(get_db)):
+    account = db.query(Account).filter(Account.id == account_delete.account_id).first()
+    
+    if not account:
+        return {"message": "Account not found"}
+    
+    db.delete(account)
     db.commit()
-
-    return {"message": "User deleted"}
-
-@router.put("/users/{user_id}")
-def update_user(user_id: int, email: str, password: str, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.id == user_id).first()
-
-    if not user:
-        return {"error": "User not found"}
-
-    user.email = email
-    user.password = password
-
+    
+    return {"message": "Account deleted: {account_id}"}
+    
+@router.put("/update_account")
+def update_account(account_update: AccountUpdate,  db: Session = Depends(get_db)):
+    account = db.query(Account).filter(Account.id == account_update.account_id).first()
+    
+    if not account:
+        return {"message": "Account not found"}
+    
+    account.name = account_update.account_name
+    account.type = account_update.account_type
+    account.initial_balance = account_update.account_initial_balance
+    account.currency = account_update.account_currency
+    
     db.commit()
-    db.refresh(user)
-
-    return user
+    db.refresh(account)
+    
+    return account
+    
