@@ -38,7 +38,7 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
 
     return {"message": "User deleted"}
 
-@router.put("/users")
+@router.put("/update_users")
 def update_user(user_update:UserUpdate, db: Session = Depends(get_db)):
 
     user = db.query(User).filter(User.id == user_update.user_id).first()
