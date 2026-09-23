@@ -1,7 +1,7 @@
 """Completa el modelo: recurrentes, transferencias y campos de gestión
 
 Revision ID: 2b7c9f1d4a30
-Revises: 10ebdc10caa4
+Revises: d4c208befa66
 Create Date: 2026-09-17
 
 Resumen:
@@ -19,7 +19,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "2b7c9f1d4a30"
-down_revision: Union[str, Sequence[str], None] = "10ebdc10caa4"
+down_revision: Union[str, Sequence[str], None] = "d4c208befa66"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
