@@ -11,6 +11,12 @@ venvaultify/
 venv/
 .env
 
+# Frontend
+node_modules/
+frontend/dist/
+frontend/node_modules/
+npm-debug.log*
+
 # IDEs / editores
 .vscode/
 .idea/

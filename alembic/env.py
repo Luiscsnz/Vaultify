@@ -5,18 +5,15 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from dotenv import load_dotenv
-import os
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 #personal
-load_dotenv()
-config.set_main_option(
-    "sqlalchemy.url",
-    os.getenv("DATABASE_URL")
-)
+# Misma resolución que usa la app (DATABASE_URL del entorno, con fallback),
+# para que las migraciones apunten siempre a la base que sirve la API.
+from app.core.config import DATABASE_URL
+
+config.set_main_option("sqlalchemy.url", DATABASE_URL)
 #endpersonal
 
 # Interpret the config file for Python logging.

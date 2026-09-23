@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, Numeric, String
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, Numeric, String
+from sqlalchemy.orm import relationship
 
 from app.db.database import Base
 
@@ -23,6 +24,8 @@ class Account(Base):
     color = Column(String(20))
     icon = Column(String(50))
 
+    is_archived = Column(Boolean, default=False, nullable=False)
+
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
@@ -32,4 +35,13 @@ class Account(Base):
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    user = relationship("User", back_populates="accounts")
+
+    transactions = relationship(
+        "Transaction",
+        primaryjoin="Account.id == Transaction.account_id",
+        back_populates="account",
+        cascade="all, delete-orphan",
     )

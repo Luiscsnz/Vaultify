@@ -1,6 +1,9 @@
-from sqlalchemy import Column, Integer, String, DateTime, Boolean
-from app.db.database import Base
 from datetime import datetime, timezone
+
+from sqlalchemy import Boolean, Column, DateTime, Integer, String
+from sqlalchemy.orm import relationship
+
+from app.db.database import Base
 
 
 class User(Base):
@@ -22,3 +25,20 @@ class User(Base):
     currency = Column(String, default="COP")
 
     timezone = Column(String, default="America/Bogota")
+
+    accounts = relationship(
+        "Account", back_populates="user", cascade="all, delete-orphan"
+    )
+    categories = relationship(
+        "Category", back_populates="user", cascade="all, delete-orphan"
+    )
+    transactions = relationship(
+        "Transaction", back_populates="user", cascade="all, delete-orphan"
+    )
+    budgets = relationship(
+        "Budget", back_populates="user", cascade="all, delete-orphan"
+    )
+    goals = relationship("Goal", back_populates="user", cascade="all, delete-orphan")
+    recurring_transactions = relationship(
+        "RecurringTransaction", back_populates="user", cascade="all, delete-orphan"
+    )

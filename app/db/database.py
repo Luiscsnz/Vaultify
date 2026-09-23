@@ -1,15 +1,18 @@
-import os
 import time
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "postgresql://neondb_owner:npg_umBXYexft0v4@ep-holy-morning-avh4sx92-pooler.c-11.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+from app.core.config import DATABASE_URL
 
-# DATABASE_URL = os.getenv("DATABASE_URL")
-
-engine = create_engine(DATABASE_URL)
+engine = create_engine(
+    DATABASE_URL,
+    # Neon cierra conexiones ociosas: revalidar antes de usarlas evita
+    # el "server closed the connection unexpectedly" tras un rato inactivo.
+    pool_pre_ping=True,
+    pool_recycle=300,
+)
 
 # esperar a que postgres esté listo
 for i in range(10):

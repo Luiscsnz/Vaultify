@@ -3,5 +3,6 @@ uvicorn
 sqlalchemy
 psycopg2-binary
 pydantic
+email-validator
 alembic
 python-dotenv

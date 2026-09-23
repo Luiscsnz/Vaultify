@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy.orm import relationship
 
 from app.db.database import Base
 
@@ -22,7 +23,21 @@ class Category(Base):
 
     parent_id = Column(Integer, ForeignKey("categories.id"))
 
+    is_archived = Column(Boolean, default=False, nullable=False)
+
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
     )
+
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    user = relationship("User", back_populates="categories")
+
+    parent = relationship("Category", remote_side=[id], backref="children")
+
+    transactions = relationship("Transaction", back_populates="category")

@@ -2,3 +2,11 @@ venvaultify
 __pycache__
 *.pyc
 .git
+
+# El frontend se construye aparte: su árbol de dependencias y su build no
+# tienen que entrar en el contexto de la imagen de la API.
+node_modules
+frontend/node_modules
+frontend/dist
+
+.env
